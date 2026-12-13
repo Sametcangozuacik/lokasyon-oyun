@@ -1,0 +1,321 @@
+$primary: #2563eb;
+$primary-dark: #1d4ed8;
+$primary-light: #eff6ff;
+$text-dark: #0f172a;
+$text-muted: #475569;
+$text-light: #64748b;
+$border-color: #e2e8f0;
+$bg-page: #f8fafc;
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-page;
+  color: $text-dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  .nav {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.25rem;
+    color: $text-dark;
+    text-decoration: none;
+
+    .brandIcon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, $primary, $primary-dark);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+  }
+
+  .navLinks {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    a {
+      text-decoration: none;
+      color: $text-muted;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+
+    .navButton {
+      background-color: $primary-light;
+      color: $primary;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+
+      &:hover {
+        background-color: #dbeafe;
+      }
+    }
+  }
+}
+
+/* Hero */
+.main {
+  flex: 1;
+}
+
+.hero {
+  padding: 80px 0 64px;
+  text-align: center;
+  background: radial-gradient(circle at top, $primary-light 0%, $bg-page 70%);
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+    margin: 0 auto 20px;
+
+    .highlight {
+      color: $primary;
+    }
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+    color: $text-muted;
+    line-height: 1.65;
+    max-width: 640px;
+    margin: 0 auto 36px;
+  }
+
+  .ctas {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    .primary {
+      background-color: $primary;
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.15s;
+
+      &:hover {
+        background-color: $primary-dark;
+        transform: translateY(-1px);
+      }
+    }
+
+    .secondary {
+      background-color: #ffffff;
+      color: $text-dark;
+      border: 1px solid #cbd5e1;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s, background-color 0.2s;
+
+      &:hover {
+        border-color: #94a3b8;
+        background-color: #f1f5f9;
+      }
+    }
+  }
+}
+
+/* Oyunlar Grid */
+.gamesSection {
+  padding: 48px 0 80px;
+
+  .sectionHeader {
+    text-align: center;
+    margin-bottom: 40px;
+
+    h2 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: $text-light;
+      font-size: 1.05rem;
+    }
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border: 1px solid $border-color;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+    }
+
+    .cardTop {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 8px;
+
+      .tag {
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      .level {
+        font-size: 0.8rem;
+        color: $text-light;
+        font-weight: 500;
+      }
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: $text-dark;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: $text-muted;
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .playButton {
+      width: 100%;
+      border: none;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+}
+
+/* Özellikler */
+.features {
+  background-color: #ffffff;
+  border-top: 1px solid $border-color;
+  border-bottom: 1px solid $border-color;
+  padding: 64px 0;
+
+  .featureGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+
+  .featureItem {
+    text-align: center;
+    padding: 16px;
+
+    .featureIcon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: $text-light;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+}
+
+/* Footer */
+.footer {
+  padding: 28px 0;
+  text-align: center;
+  color: $text-light;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .header .navLinks a:not(.navButton) {
+    display: none;
+  }
+
+  .hero {
+    padding: 56px 0 48px;
+  }
+}
