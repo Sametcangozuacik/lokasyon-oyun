@@ -8,30 +8,32 @@ import hamburger from "../../../public/header/hamburgermenuicon.svg";
 import logo from "../../../public/header/sametmathsicon.svg";
 import logo1 from "../../../public/header/sametmathsicon1.svg";
 import home from "../../../public/header/homeicon.svg";
-import game from "../../../public/header/gamesicon.png";
 import phone from "../../../public/header/phoneicon.svg";
-import customer from "../../../public/header/customericon.svg";
 import styles from "./header.module.scss";
-
-const NAV_ITEMS = [
-  { href: "/", label: "Anasayfa", icon: home, alt: "Anasayfa" },
-  { href: "/dort-islem", label: "Dört İşlem", icon: game, alt: "Dört İşlem Oyunu" },
-  { href: "/bize-ulas", label: "Bize Ulaş", icon: phone, alt: "Bize Ulaş" },
-];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [bestScore, setBestScore] = useState(0);
+
   const headerRef = useRef(null);
   const pathname = usePathname();
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
 
+  // Kullanıcının tarayıcıdaki en yüksek skorunu okur (oyun sayfasında kaydediliyorsa otomatik güncellenir)
   useEffect(() => {
-    if (!menuOpen) return;
+    try {
+      const savedScore = localStorage.getItem("lokasyon_best_score");
+      if (savedScore) setBestScore(Number(savedScore));
+    } catch {
+      // localStorage erişim hatası olursa sessizce geç
+    }
+  }, [pathname]);
 
+  useEffect(() => {
     const handleClickOutside = (event) => {
       if (headerRef.current && !headerRef.current.contains(event.target)) {
         closeMenu();
@@ -48,11 +50,11 @@ export default function Header() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscape);
     };
-  }, [menuOpen]);
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth <= 860;
+      const mobile = window.innerWidth <= 920;
       setIsMobile(mobile);
       if (!mobile) setMenuOpen(false);
     };
@@ -76,22 +78,24 @@ export default function Header() {
       className={`${styles.header} ${scrolled ? styles.scrolled : ""}`}
       ref={headerRef}
     >
+      {/* Marka Logosu */}
       <Link href="/" className={styles.logoLink} onClick={closeMenu}>
         <Image
           className={styles.headerLogo}
           src={isMobile ? logo1 : logo}
-          alt="Lokasyon Oyun Logo"
-          width={isMobile ? 165 : 290}
-          height={isMobile ? 52 : 85}
+          alt="Lokasyon Oyun – Ana Sayfa"
+          width={isMobile ? 160 : 260}
+          height={isMobile ? 50 : 76}
           priority
         />
       </Link>
 
-      {isMobile && (
-        <div className={styles.phoneLink}>
-          <a href="tel:+905073195505" aria-label="Bizi Arayın">
-            <Image src={customer} width={22} height={22} alt="Telefon" />
-          </a>
+      {/* Mobil Sağ Hızlı Erişim (Sadece Rekor Rozeti) */}
+      {isMobile && bestScore > 0 && (
+        <div className={styles.mobileActions}>
+          <span className={styles.scoreBadgeMobile} title="En Yüksek Skorun">
+            🏆 {bestScore}
+          </span>
         </div>
       )}
 
@@ -102,26 +106,51 @@ export default function Header() {
         aria-expanded={menuOpen}
         aria-label="Menüyü Aç/Kapat"
       >
-        <Image src={hamburger} width={28} height={28} alt="Menü" />
+        <Image src={hamburger} width={28} height={28} alt="" />
       </button>
 
-      <ul className={`${styles.link} ${menuOpen ? styles.open : ""}`}>
-        {NAV_ITEMS.map((item) => {
-          const isActive = pathname === item.href;
-          return (
-            <li key={item.href}>
-              <Link
-                className={`${styles.headerlink} ${isActive ? styles.active : ""}`}
-                href={item.href}
-                onClick={closeMenu}
-              >
-                <Image src={item.icon} width={20} height={20} alt={item.alt} />
-                <span>{item.label}</span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      {/* Ana Navigasyon */}
+      <nav className={`${styles.navContainer} ${menuOpen ? styles.open : ""}`}>
+        <ul className={styles.link}>
+          {/* Anasayfa */}
+          <li>
+            <Link
+              className={`${styles.headerlink} ${pathname === "/" ? styles.active : ""}`}
+              href="/"
+              onClick={closeMenu}
+              aria-current={pathname === "/" ? "page" : undefined}
+            >
+              <Image src={home} width={20} height={20} alt="" />
+              <span>Anasayfa</span>
+            </Link>
+          </li>
+
+          {/* Bize Ulaş */}
+          <li>
+            <Link
+              className={`${styles.headerlink} ${
+                pathname === "/bize-ulas" ? styles.active : ""
+              }`}
+              href="/bize-ulas"
+              onClick={closeMenu}
+              aria-current={pathname === "/bize-ulas" ? "page" : undefined}
+            >
+              <Image src={phone} width={20} height={20} alt="" />
+              <span>Bize Ulaş</span>
+            </Link>
+          </li>
+        </ul>
+
+        {/* Sağ Aksiyon Alanı (Rekor Rozeti) */}
+        {bestScore > 0 && (
+          <div className={styles.headerActions}>
+            <div className={styles.scoreBadge} title="En Yüksek Rekorun">
+              <span aria-hidden="true">🏆</span>
+              <span>Rekor: {bestScore}</span>
+            </div>
+          </div>
+        )}
+      </nav>
     </header>
   );
 }
