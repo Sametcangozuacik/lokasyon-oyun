@@ -21,6 +21,10 @@ export const metadata = {
     template: "%s | Lokasyon Oyun",
   },
   description: "Eğitici ve etkileşimli matematik oyunları platformu - Lokasyon Oyun.",
+  icons: {
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: "/favicon.png",
+  },
   keywords: [
     "Lokasyon Oyun",
     "Lokasyon Matematik",

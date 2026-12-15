@@ -15,23 +15,12 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [bestScore, setBestScore] = useState(0);
 
   const headerRef = useRef(null);
   const pathname = usePathname();
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
-
-  // Kullanıcının tarayıcıdaki en yüksek skorunu okur (oyun sayfasında kaydediliyorsa otomatik güncellenir)
-  useEffect(() => {
-    try {
-      const savedScore = localStorage.getItem("lokasyon_best_score");
-      if (savedScore) setBestScore(Number(savedScore));
-    } catch {
-      // localStorage erişim hatası olursa sessizce geç
-    }
-  }, [pathname]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -90,15 +79,6 @@ export default function Header() {
         />
       </Link>
 
-      {/* Mobil Sağ Hızlı Erişim (Sadece Rekor Rozeti) */}
-      {isMobile && bestScore > 0 && (
-        <div className={styles.mobileActions}>
-          <span className={styles.scoreBadgeMobile} title="En Yüksek Skorun">
-            🏆 {bestScore}
-          </span>
-        </div>
-      )}
-
       <button
         type="button"
         className={`${styles.hamburger} ${menuOpen ? styles.active : ""}`}
@@ -140,16 +120,6 @@ export default function Header() {
             </Link>
           </li>
         </ul>
-
-        {/* Sağ Aksiyon Alanı (Rekor Rozeti) */}
-        {bestScore > 0 && (
-          <div className={styles.headerActions}>
-            <div className={styles.scoreBadge} title="En Yüksek Rekorun">
-              <span aria-hidden="true">🏆</span>
-              <span>Rekor: {bestScore}</span>
-            </div>
-          </div>
-        )}
       </nav>
     </header>
   );

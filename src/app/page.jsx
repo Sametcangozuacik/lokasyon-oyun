@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import MainSection from "../components/mainsection/mainsection";
 import styles from "./page.module.scss";
 
 export default function Home() {
@@ -8,12 +9,21 @@ export default function Home() {
   const [shouldRenderLoader, setShouldRenderLoader] = useState(true);
 
   useEffect(() => {
-    const hasVisited = sessionStorage.getItem("hasVisitedLokasyonOyun");
+    let hasVisited = false;
+    try {
+      hasVisited = Boolean(sessionStorage.getItem("hasVisitedLokasyonOyun"));
+    } catch {
+      // Gizli sekme vb. durumlarda sessionStorage erişilemeyebilir
+    }
     const duration = hasVisited ? 400 : 1000;
 
     const timer = setTimeout(() => {
       setIsLoading(false);
-      sessionStorage.setItem("hasVisitedLokasyonOyun", "true");
+      try {
+        sessionStorage.setItem("hasVisitedLokasyonOyun", "true");
+      } catch {
+        // sessizce geç
+      }
     }, duration);
 
     const removeTimer = setTimeout(() => {
@@ -48,7 +58,7 @@ export default function Home() {
       )}
 
       <main className={`${styles.main} ${!isLoading ? styles.mainVisible : ""}`}>
-        {/* Sayfa içeriği buraya eklenecek */}
+        <MainSection />
       </main>
     </>
   );
