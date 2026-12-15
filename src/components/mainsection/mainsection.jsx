@@ -15,6 +15,7 @@ const OPERATIONS = [
   },
   {
     slug: "cikarma",
+    href: "/subtraction",
     label: "Çıkarma",
     symbol: "−",
     example: "25 − 9",
