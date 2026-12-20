@@ -21,10 +21,6 @@ export const metadata = {
     template: "%s | Lokasyon Oyun",
   },
   description: "Eğitici ve etkileşimli matematik oyunları platformu - Lokasyon Oyun.",
-  icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-    apple: "/favicon.png",
-  },
   keywords: [
     "Lokasyon Oyun",
     "Lokasyon Matematik",
@@ -51,6 +47,15 @@ export const viewport = {
   ],
 };
 
+function PageLoader() {
+  return (
+    <div className="splash-loader" aria-hidden="true">
+      <div className="splash-spinner" />
+      <p>Yükleniyor...</p>
+    </div>
+  );
+}
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -58,9 +63,10 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased min-h-screen flex flex-col">
+      <body>
+        <PageLoader />
         <Header />
-        {children}
+        <main style={{ flex: 1 }}>{children}</main>
         <Footer />
       </body>
     </html>
