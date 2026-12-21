@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import MainSection from "../components/mainsection/mainsection";
+import MainSection from "@/components/mainsection/MainSection";
 import styles from "./page.module.scss";
 
 export default function Home() {

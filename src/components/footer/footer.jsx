@@ -3,8 +3,9 @@ import styles from "./footer.module.scss";
 import Image from "next/image";
 import Link from "next/link";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { CopyEmailButton, ScrollToTopButton } from "./FooterActions";
 
-// Görseller
+// Görseller (Not: Linux/Vercel sunucularında sorun yaşamamak için "ınform" klasör adını "inform" yapmanı öneririm)
 import home from "../../../public/header/homeicon.svg";
 import phone from "../../../public/header/phoneicon.svg";
 import instagram from "../../../public/ınform/instagramlogoicon.svg";
@@ -30,6 +31,12 @@ const PLATFORM_LINKS = [
   { href: "/lighting", label: "Aydınlatma Metni", icon: lamp },
 ];
 
+const QUICK_GAMES = [
+  { href: "/dort-islem", label: "Dört İşlem Yarışı" },
+  { href: "/carpim-tablosu", label: "Çarpım Tablosu" },
+  { href: "/zihin-egzersizi", label: "Zihin Egzersizleri" },
+];
+
 const SOCIAL_LINKS = [
   {
     href: "https://www.instagram.com/lokasyonmatematik",
@@ -53,8 +60,6 @@ const SOCIAL_LINKS = [
   },
 ];
 
-// Görünen metin zaten bilgiyi taşıdığı için aria-label yerine
-// ekran okuyucuya ek bağlam "hint" olarak veriliyor (WCAG 2.5.3 Label in Name).
 const CONTACT_LINKS = [
   {
     href: "https://wa.me/905073195505",
@@ -68,6 +73,7 @@ const CONTACT_LINKS = [
     label: "lokasyonmatematik@gmail.com",
     hint: "E-posta",
     icon: gmail,
+    copyable: true,
   },
   {
     href: "https://www.instagram.com/lokasyonmatematik",
@@ -89,7 +95,26 @@ const FEATURE_TAGS = ["Ücretsiz Erişim", "Zihin Egzersizi", "Her Seviyeye Uygu
 
 const EXTERNAL_PROPS = { target: "_blank", rel: "noopener noreferrer" };
 
-// İç bağlantılar için next/link, dış bağlantılar için <a> kullanan ortak bileşen
+// SEO: Arama motorları için Kurumsal Yapılandırılmış Veri (Schema.org)
+const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Lokasyon Matematik",
+  url: "https://lokasyonmatematik.com",
+  email: "lokasyonmatematik@gmail.com",
+  telephone: "+905073195505",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ankara",
+    addressCountry: "TR",
+  },
+  sameAs: [
+    "https://www.instagram.com/lokasyonmatematik",
+    "https://www.youtube.com/@lokasyonmatematik",
+    "https://x.com/lokasyonmat",
+  ],
+};
+
 function SmartLink({ href, external, className, children, ...rest }) {
   if (external) {
     return (
@@ -99,7 +124,6 @@ function SmartLink({ href, external, className, children, ...rest }) {
       </a>
     );
   }
-  // mailto:, tel: gibi bağlantılar Next router'dan geçmemeli
   if (/^(mailto|tel):/.test(href)) {
     return (
       <a href={href} className={className} {...rest}>
@@ -116,7 +140,7 @@ function SmartLink({ href, external, className, children, ...rest }) {
 
 function NavItem({ item }) {
   return (
-    <li>
+    <li className={styles.navItemRow}>
       <SmartLink href={item.href} external={item.external} className={styles.navLink}>
         <span className={styles.iconPill} aria-hidden="true">
           <Image src={item.icon} width={16} height={16} alt="" unoptimized />
@@ -127,13 +151,13 @@ function NavItem({ item }) {
           {item.external && !item.hint && <span aria-hidden="true"> ↗</span>}
         </span>
       </SmartLink>
+
+      {/* E-posta gibi kopyalanabilir alanlara tek tıkla kopyalama butonu */}
+      {item.copyable && <CopyEmailButton email={item.label} className={styles.copyBtn} />}
     </li>
   );
 }
 
-// Next.js 16 (Cache Components): new Date() prerender sırasında doğrudan
-// kullanılamaz. "use cache" ile değer önbelleğe alınır ve periyodik olarak
-// yenilenir; böylece yıl değiştiğinde yeniden build gerekmez.
 async function CurrentYear() {
   "use cache";
   return new Date().getFullYear();
@@ -142,6 +166,12 @@ async function CurrentYear() {
 export default function Footer() {
   return (
     <footer className={`${styles.footerWrapper} ${jakarta.className}`}>
+      {/* SEO JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
+      />
+
       <div className={styles.footerContainer}>
         {/* Üst Hızlı Oyun / Çağrı Kartı */}
         <section className={styles.ctaBanner} aria-labelledby="footer-cta-title">
@@ -182,7 +212,6 @@ export default function Footer() {
               sayısal becerilerini geliştir.
             </p>
 
-            {/* Öne Çıkan Platform Etiketleri */}
             <ul className={styles.featureTags} aria-label="Platform özellikleri">
               {FEATURE_TAGS.map((tag) => (
                 <li key={tag} className={styles.featureTag}>
@@ -207,23 +236,37 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Platform */}
+          {/* Platform & Hızlı Oyunlar */}
           <nav className={styles.linkCol} aria-labelledby="footer-platform-heading">
-            <h3 id="footer-platform-heading" className={styles.colHeading}>
+            <h2 id="footer-platform-heading" className={styles.colHeading}>
               Platform
-            </h3>
+            </h2>
             <ul className={styles.linkList}>
               {PLATFORM_LINKS.map((item) => (
                 <NavItem key={item.href} item={item} />
               ))}
             </ul>
+
+            {/* Eklenti: Popüler Oyunlara Hızlı Erişim */}
+            <div className={styles.quickGamesWrap}>
+              <h3 className={styles.subHeading}>Hızlı Oyunlar</h3>
+              <ul className={styles.quickGameList}>
+                {QUICK_GAMES.map((game) => (
+                  <li key={game.href}>
+                    <Link href={game.href} className={styles.quickGameLink}>
+                      {game.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
 
           {/* İletişim & Destek */}
           <section className={styles.linkCol} aria-labelledby="footer-contact-heading">
-            <h3 id="footer-contact-heading" className={styles.colHeading}>
+            <h2 id="footer-contact-heading" className={styles.colHeading}>
               İletişim &amp; Destek
-            </h3>
+            </h2>
             <address className={styles.contactAddress}>
               <ul className={styles.linkList}>
                 {CONTACT_LINKS.map((item) => (
@@ -232,7 +275,6 @@ export default function Footer() {
               </ul>
             </address>
 
-            {/* Platform Bilgi Kartı */}
             <div className={styles.hoursCard}>
               <span className={styles.hoursLabel}>Lokasyon Oyun Platformu</span>
               <span className={styles.hoursValue}>7/24 Kesintisiz &amp; Ücretsiz</span>
@@ -253,10 +295,7 @@ export default function Footer() {
               <Link href="/lighting">Aydınlatma Metni</Link>
             </nav>
 
-            {/* "#top" HTML standardında id olmasa da sayfanın en üstüne kaydırır */}
-            <a href="#top" className={styles.scrollTopBtn}>
-              <span aria-hidden="true">↑ </span>Yukarı Çık
-            </a>
+            <ScrollToTopButton className={styles.scrollTopBtn} />
           </div>
         </div>
       </div>

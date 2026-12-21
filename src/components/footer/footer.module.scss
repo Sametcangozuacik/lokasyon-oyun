@@ -208,14 +208,10 @@
   align-items: flex-start;
   gap: 1rem;
 
-  // 2 kolonlu görünümde marka kolonu tam satırı kaplasın, diğer iki kolon yan yana dursun
   @media (max-width: 1024px) {
     grid-column: 1 / -1;
   }
 }
-
-
-
 
 .brandDesc {
   font-size: 0.9rem;
@@ -321,6 +317,14 @@
   gap: 0.55rem;
 }
 
+/* Link ve kopyalama butonunu yan yana tutan satır */
+.navItemRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .navLink {
   display: inline-flex;
   align-items: center;
@@ -361,6 +365,90 @@
     width: 15px;
     height: 15px;
     object-fit: contain;
+  }
+}
+
+/* Tek Tıkla E-posta Kopyalama Butonu */
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba($secondary-color, 0.14);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: rgba($secondary-color, 0.82);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.12);
+    border-color: rgba($primary-color, 0.35);
+    color: color.adjust($primary-color, $lightness: -8%);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+/* Hızlı Oyunlar Bölümü */
+.quickGamesWrap {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed rgba($secondary-color, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.subHeading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba($secondary-color, 0.62);
+  margin: 0;
+}
+
+.quickGameList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.quickGameLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba($secondary-color, 0.1);
+  color: rgba($secondary-color, 0.86);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    background-color: rgba($primary-color, 0.12);
+    border-color: rgba($primary-color, 0.32);
+    color: color.adjust($primary-color, $lightness: -8%);
+    transform: translateY(-1px);
   }
 }
 
@@ -474,6 +562,8 @@
 .ctaSecondaryBtn,
 .socialLink,
 .navLink,
+.copyBtn,
+.quickGameLink,
 .bottomLinks a,
 .scrollTopBtn {
   &:focus-visible {
@@ -486,6 +576,8 @@
 .ctaPrimaryBtn,
 .ctaSecondaryBtn,
 .socialLink,
+.copyBtn,
+.quickGameLink,
 .scrollTopBtn {
   &:focus-visible {
     border-radius: 999px;
@@ -511,6 +603,8 @@
   .socialLink,
   .navLink,
   .iconPill,
+  .copyBtn,
+  .quickGameLink,
   .scrollTopBtn {
     &:hover,
     &:active {
