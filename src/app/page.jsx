@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import MainSection from "../components/mainsection/MainSection";
+import MainSection from "../components/mainsection/mainsection";
 import styles from "./page.module.scss";
 
 const LOADER_CONFIG = {

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import styles from "./mainSection.module.scss";
+import styles from "./mainsection.module.scss";
 
 const GAMES = [
   {
