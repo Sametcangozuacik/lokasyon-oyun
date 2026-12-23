@@ -1,0 +1,83 @@
+@use "../_variables.scss" as *;
+
+.board {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.5vw, 0.65rem);
+}
+
+.tile {
+  height: clamp(62px, 11vh, 88px);
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  perspective: 700px;
+
+  &:focus-visible {
+    outline: 3px solid $primary-color;
+    outline-offset: 2px;
+  }
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.back,
+.front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  font-weight: 800;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.back {
+  background: linear-gradient(135deg, var(--tone), var(--tone-dark));
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.4rem;
+  box-shadow: 0 3px 0 rgba($secondary-color, 0.18);
+}
+
+.front {
+  transform: rotateY(180deg);
+  background: #ffffff;
+  border: 2px solid rgba(var(--tone-rgb), 0.45);
+  color: $secondary-color;
+  font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.open {
+  cursor: default;
+
+  .inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.matched .front {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+
+.wrong .front {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}

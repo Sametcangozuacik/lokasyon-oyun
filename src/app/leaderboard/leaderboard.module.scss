@@ -1,0 +1,151 @@
+@use "sass:color";
+@use "sass:list";
+@use "../_variables.scss" as *;
+
+$tones: (
+  "green": (#10b981, #047857),
+  "blue": (#3b82f6, #1d4ed8),
+  "orange": (#f59e0b, #b45309),
+  "purple": (#8b5cf6, #6d28d9),
+  "rose": (#f43f5e, #be123c),
+);
+$primary-dark: color.adjust($primary-color, $lightness: -12%);
+
+.section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem clamp(2.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  font-family: $primary-font;
+  color: $secondary-color;
+}
+
+.header {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  line-height: 1.55;
+  color: rgba($secondary-color, 0.8);
+  text-wrap: balance;
+}
+
+.list {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1.1rem 0.8rem 0.8rem;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1.5px solid rgba($secondary-color, 0.09);
+  box-shadow: 0 3px 0 rgba($secondary-color, 0.07);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+
+  @each $name, $tone in $tones {
+    &.#{$name} {
+      --tone: #{list.nth($tone, 1)};
+      --tone-dark: #{list.nth($tone, 2)};
+    }
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--tone);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--tone-dark);
+    outline-offset: 2px;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--tone) 14%, #ffffff);
+  color: var(--tone-dark);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.meta {
+  font-size: 0.86rem;
+  color: rgba($secondary-color, 0.75);
+}
+
+.score {
+  white-space: nowrap;
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba($secondary-color, 0.75);
+  }
+}
+
+.play {
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--tone-dark);
+}
+
+.backLink {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: $primary-dark;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .row:hover {
+    transform: none;
+    transition: none;
+  }
+}

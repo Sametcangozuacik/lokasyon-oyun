@@ -32,9 +32,9 @@ const PLATFORM_LINKS = [
 ];
 
 const QUICK_GAMES = [
-  { href: "/dort-islem", label: "Dört İşlem Yarışı" },
-  { href: "/carpim-tablosu", label: "Çarpım Tablosu" },
-  { href: "/zihin-egzersizi", label: "Zihin Egzersizleri" },
+  { href: "/four-operations", label: "Dört İşlem Yarışı" },
+  { href: "/multiplication-table", label: "Çarpım Tablosu" },
+  { href: "/mental-math", label: "Zihin Egzersizleri" },
 ];
 
 const SOCIAL_LINKS = [
@@ -190,7 +190,7 @@ export default function Footer() {
             </p>
           </div>
           <div className={styles.ctaActions}>
-            <Link href="/dort-islem" className={styles.ctaPrimaryBtn}>
+            <Link href="/four-operations" className={styles.ctaPrimaryBtn}>
               Hemen Oyna
             </Link>
             <SmartLink

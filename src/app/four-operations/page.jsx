@@ -1,104 +1,113 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { recordSlot, settingsKey, useRecords } from "@/lib/records";
+import { writeJSON } from "@/lib/storage";
 import styles from "./four-operations.module.scss";
 
 const LEVELS = [
-  { id: "easy", label: "Çırak", sub: "Hızlı ısınma", duration: 45 },
-  { id: "medium", label: "Usta", sub: "Dengeli tempo", duration: 60 },
-  { id: "hard", label: "Efsane", sub: "Tam refleks", duration: 90 },
+  { id: "kolay", label: "Çırak", sub: "Hızlı ısınma", duration: 45 },
+  { id: "orta", label: "Usta", sub: "Dengeli tempo", duration: 60 },
+  { id: "zor", label: "Efsane", sub: "Tam refleks", duration: 90 },
 ];
 
 const OPERATIONS = [
   {
-    slug: "addition",
-    href: "/four-operations/addition",
+    id: "toplama",
+    href: "/collection",
     label: "Toplama",
     symbol: "+",
     tone: "green",
     shortcut: "1",
     desc: "Sayıları hızla birleştir, seri yakala.",
     examples: {
-      easy: { q: "12 + 7", a: "19" },
-      medium: { q: "48 + 37", a: "85" },
-      hard: { q: "184 + 269", a: "453" },
+      kolay: { q: "12 + 7", a: "19" },
+      orta: { q: "48 + 37", a: "85" },
+      zor: { q: "184 + 269", a: "453" },
     },
   },
   {
-    slug: "subtraction",
-    href: "/four-operations/subtraction",
+    id: "cikarma",
+    href: "/subtraction",
     label: "Çıkarma",
     symbol: "−",
     tone: "blue",
     shortcut: "2",
     desc: "Aradaki farkı anında gör, hata yapma.",
     examples: {
-      easy: { q: "18 − 6", a: "12" },
-      medium: { q: "73 − 28", a: "45" },
-      hard: { q: "412 − 167", a: "245" },
+      kolay: { q: "18 − 6", a: "12" },
+      orta: { q: "73 − 28", a: "45" },
+      zor: { q: "412 − 167", a: "245" },
     },
   },
   {
-    slug: "multiplication",
-    href: "/four-operations/multiplication",
+    id: "carpma",
+    href: "/multiplication",
     label: "Çarpma",
     symbol: "×",
     tone: "orange",
     shortcut: "3",
     desc: "Çarpım tablosunu kas hafızasına dönüştür.",
     examples: {
-      easy: { q: "6 × 7", a: "42" },
-      medium: { q: "14 × 6", a: "84" },
-      hard: { q: "23 × 15", a: "345" },
+      kolay: { q: "6 × 7", a: "42" },
+      orta: { q: "14 × 6", a: "84" },
+      zor: { q: "23 × 15", a: "345" },
     },
   },
   {
-    slug: "division",
-    href: "/four-operations/division",
+    id: "bolme",
+    href: "/division",
     label: "Bölme",
     symbol: "÷",
     tone: "purple",
     shortcut: "4",
     desc: "Parçalara ayır, en hızlı bölümü bul.",
     examples: {
-      easy: { q: "42 ÷ 6", a: "7" },
-      medium: { q: "96 ÷ 8", a: "12" },
-      hard: { q: "225 ÷ 15", a: "15" },
+      kolay: { q: "42 ÷ 6", a: "7" },
+      orta: { q: "96 ÷ 8", a: "12" },
+      zor: { q: "225 ÷ 15", a: "15" },
     },
   },
 ];
 
+const MIXED = { id: "karisik", href: "/mixed" };
+
+/** Seçilen ligi, açılacak oyunun ayarı olarak kaydeder. */
+const saveGameSettings = (gameId, league) =>
+  writeJSON(settingsKey(gameId), { level: league.id, duration: league.duration });
+
 export default function FourOperations() {
   const router = useRouter();
-  const [level, setLevel] = useState("medium");
-  const [bestScores, setBestScores] = useState({});
+  const [level, setLevel] = useState("orta");
 
   const currentLevelObj = LEVELS.find((l) => l.id === level) || LEVELS[1];
 
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem("lokasyon_math_records") || "{}");
-      setBestScores(saved);
-    } catch {
-      // Hata durumunda sessiz geç
-    }
-  }, []);
+  const slot = recordSlot(currentLevelObj.id, currentLevelObj.duration);
+  const bestScores = {
+    toplama: useRecords("toplama")[slot],
+    cikarma: useRecords("cikarma")[slot],
+    carpma: useRecords("carpma")[slot],
+    bolme: useRecords("bolme")[slot],
+    karisik: useRecords("karisik")[slot],
+  };
 
+  // 1-4 işlem seçer, Enter karışık modu açar
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      const op = OPERATIONS.find((item) => item.shortcut === e.key);
-      if (op) {
-        router.push(`${op.href}?level=${level}&duration=${currentLevelObj.duration}`);
-      } else if (e.key === "Enter") {
-        router.push(`/four-operations/mixed?level=${level}&duration=${currentLevelObj.duration}`);
-      }
+    const onKeyDown = (event) => {
+      // Odaktaki bağlantı veya düğme kendi işini yapsın
+      if (event.key === "Enter" && event.target.closest("a, button")) return;
+
+      const operation = OPERATIONS.find((item) => item.shortcut === event.key);
+      const target = operation ?? (event.key === "Enter" ? MIXED : null);
+      if (!target) return;
+      saveGameSettings(target.id, currentLevelObj);
+      router.push(target.href);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [level, currentLevelObj.duration, router]);
+  }, [currentLevelObj, router]);
 
   return (
     <section className={styles.mainSection} aria-labelledby="main-title">
@@ -138,13 +147,14 @@ export default function FourOperations() {
         {/* 4 İşlem Kartları */}
         <ul className={styles.opGrid} role="list">
           {OPERATIONS.map((op) => {
-            const record = bestScores[`${op.slug}_${level}`];
+            const record = bestScores[op.id];
             const currentEx = op.examples[level];
 
             return (
-              <li key={op.slug}>
+              <li key={op.id}>
                 <Link
-                  href={`${op.href}?level=${level}&duration=${currentLevelObj.duration}`}
+                  href={op.href}
+                  onClick={() => saveGameSettings(op.id, currentLevelObj)}
                   className={`${styles.opCard} ${styles[op.tone]}`}
                   aria-label={`${op.label} - ${currentLevelObj.label} seviyesiyle başla`}
                 >
@@ -198,7 +208,8 @@ export default function FourOperations() {
           {/* Karışık Mod - Final Arenası */}
           <li className={styles.mixedItem}>
             <Link
-              href={`/four-operations/mixed?level=${level}&duration=${currentLevelObj.duration}`}
+              href={MIXED.href}
+              onClick={() => saveGameSettings(MIXED.id, currentLevelObj)}
               className={styles.mixedCard}
               aria-label={`Karışık mod ${currentLevelObj.label} seviyesiyle yarışmaya başla`}
             >
@@ -221,10 +232,10 @@ export default function FourOperations() {
               </div>
 
               <div className={styles.mixedAction}>
-                {bestScores[`mixed_${level}`] && (
+                {bestScores.karisik && (
                   <div className={styles.mixedRecord}>
                     <span className={styles.mixedRecordLabel}>REKORUN</span>
-                    <span className={styles.mixedRecordValue}>{bestScores[`mixed_${level}`]} Puan</span>
+                    <span className={styles.mixedRecordValue}>{bestScores.karisik} Puan</span>
                   </div>
                 )}
 

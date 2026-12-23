@@ -1,241 +1,31 @@
-// src/components/mainsection/mainSection.module.scss
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "../../app/_variables.scss" as *;
 
-.heroSection {
-  min-height: 100dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1.25rem;
-  background:
-    radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.14), transparent 42%),
-    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.12), transparent 42%),
-    #f8fafc;
-}
+/* Kart renkleri: (ana, koyu, açık) – Dört İşlem sayfasıyla aynı palet */
+$tones: (
+  "green": (#10b981, #047857, #ecfdf5),
+  "blue": (#3b82f6, #1d4ed8, #eff6ff),
+  "orange": (#f59e0b, #b45309, #fffbeb),
+  "purple": (#8b5cf6, #6d28d9, #f5f3ff),
+  "rose": (#f43f5e, #be123c, #fff1f2),
+);
 
-.heroCard {
-  width: 100%;
-  max-width: 1040px;
-  padding: 3rem 2.5rem;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 24px 60px -20px rgba(15, 23, 42, 0.1),
-    0 4px 16px -4px rgba(15, 23, 42, 0.04);
-}
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$primary-dark: color.adjust($primary-color, $lightness: -12%);
 
-/* Header */
-.header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 2.75rem;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 1rem;
-  margin-bottom: 1.25rem;
-  border-radius: 999px;
-  background: #eef2ff;
-  border: 1px solid #e0e7ff;
-  color: #4338ca;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.statusDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
-  animation: pulseDot 2s infinite;
-}
-
-.title {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 4.2vw, 3.15rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: #0f172a;
-}
-
-.highlight {
-  background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.subtitle {
-  margin: 0;
-  font-size: clamp(1rem, 1.8vw, 1.125rem);
-  line-height: 1.65;
-  color: #475569;
-}
-
-/* Game Grid */
-.gameGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.gameCard {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.15rem 1.25rem;
-  border-radius: 18px;
-  text-decoration: none;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-  transition:
-    transform 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    background-color 0.22s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: #c7d2fe;
-    box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.22);
-
-    .iconBox {
-      transform: scale(1.08) rotate(-3deg);
-    }
-
-    .arrow {
-      transform: translateX(4px);
-      color: #4f46e5;
-    }
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
   }
-
-  &:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, 0.4);
-    outline-offset: 2px;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.featuredCard {
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
-  border-color: transparent;
-  box-shadow: 0 12px 28px -10px rgba(79, 70, 229, 0.45);
-
-  .iconBox {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.25);
-  }
-
-  .cardTitle {
-    color: #ffffff;
-  }
-
-  .cardDesc {
-    color: rgba(255, 255, 255, 0.85);
-  }
-
-  .arrow {
-    color: rgba(255, 255, 255, 0.9);
-  }
-
-  &:hover {
-    border-color: transparent;
-    box-shadow: 0 18px 34px -10px rgba(79, 70, 229, 0.55);
-
-    .arrow {
-      color: #ffffff;
-    }
-  }
-}
-
-.iconBox {
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  font-size: 1.5rem;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  transition: transform 0.22s ease;
-}
-
-.cardText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-
-.cardTitle {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.cardDesc {
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: #64748b;
-}
-
-.arrow {
-  margin-left: auto;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #94a3b8;
-  transition:
-    transform 0.22s ease,
-    color 0.22s ease;
-}
-
-/* Footer Action */
-.footerAction {
-  margin-top: 2.25rem;
-  display: flex;
-  justify-content: center;
-}
-
-.leaderboardLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.5rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #0f172a;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    background: #ffffff;
-    box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.14);
-  }
-
-  &:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, 0.4);
-    outline-offset: 2px;
-  }
-}
-
-/* Animations */
 @keyframes pulseDot {
   0% {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
@@ -248,32 +38,382 @@
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .heroSection {
-    padding: 1.25rem 0.9rem;
+/* ---------- Bölüm ---------- */
+.heroSection {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(1rem, 2.5vw, 2.25rem)
+    clamp(2.5rem, 5vw, 4.5rem);
+  font-family: $primary-font;
+  color: $secondary-color;
+
+  // İnce kareli defter dokusu
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba($secondary-color, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba($secondary-color, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 25%, black 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 25%, black 20%, transparent 75%);
+  }
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+/* ---------- Başlık ---------- */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba($primary-color, 0.25);
+  box-shadow: 0 4px 12px rgba($primary-color, 0.08);
+  color: $primary-dark;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.statusDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulseDot 2.2s infinite;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.highlight {
+  color: $primary-color;
+  // Fosforlu kalem etkisi
+  background: linear-gradient(rgba($primary-color, 0.22), rgba($primary-color, 0.22))
+    0 88% / 100% 0.2em no-repeat;
+}
+
+.subtitle {
+  max-width: 560px;
+  font-size: clamp(0.98rem, 1.6vw, 1.1rem);
+  line-height: 1.6;
+  color: rgba($secondary-color, 0.8);
+  text-wrap: balance;
+}
+
+/* ---------- Oyun kartları ---------- */
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.6vw, 1.2rem);
+
+  @media (max-width: 960px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .heroCard {
-    padding: 2rem 1.25rem;
-    border-radius: 22px;
-  }
-
-  .header {
-    margin-bottom: 2rem;
-  }
-
-  .gameGrid {
+  @media (max-width: 620px) {
     grid-template-columns: 1fr;
   }
+}
 
-  .gameCard {
-    padding: 1rem;
+.gameCard {
+  --tone: #{$primary-color};
+  --tone-dark: #{$primary-dark};
+  --tone-soft: #{rgba($primary-color, 0.1)};
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "icon . arrow"
+    "text text text";
+  align-content: space-between;
+  gap: 1.1rem 0.9rem;
+  min-height: 172px;
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid rgba($secondary-color, 0.09);
+  // Oyun tuşu derinliği
+  box-shadow:
+    0 4px 0 rgba($secondary-color, 0.08),
+    0 12px 24px rgba(0, 0, 0, 0.04);
+  color: inherit;
+  text-decoration: none;
+  animation: riseIn 0.5s $ease-out backwards;
+  transition:
+    transform 0.2s $ease-out,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  @for $i from 1 through 12 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.04}s;
+    }
   }
 
-  .iconBox {
-    width: 46px;
-    height: 46px;
-    font-size: 1.35rem;
+  @each $name, $tone in $tones {
+    &.#{$name} {
+      --tone: #{list.nth($tone, 1)};
+      --tone-dark: #{list.nth($tone, 2)};
+      --tone-soft: #{list.nth($tone, 3)};
+    }
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--tone);
+    box-shadow:
+      0 7px 0 var(--tone),
+      0 18px 30px color-mix(in srgb, var(--tone) 20%, transparent);
+
+    .iconBox {
+      transform: scale(1.06) rotate(-5deg);
+    }
+
+    .arrow {
+      background: var(--tone-dark);
+      color: #ffffff;
+    }
+  }
+
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--tone);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--tone-dark);
+    outline-offset: 3px;
+  }
+
+  // Telefonda yatay, kompakt satır
+  @media (max-width: 620px) {
+    grid-template-areas: "icon text arrow";
+    align-items: center;
+    min-height: 0;
+    padding: 0.95rem 1rem;
+    border-radius: 18px;
+  }
+}
+
+.iconBox {
+  grid-area: icon;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 0.25s $ease-out;
+}
+
+.cardText {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.cardDesc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba($secondary-color, 0.75);
+}
+
+.arrow {
+  grid-area: arrow;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+// "×" karakteri emojilerden küçük çizildiği için büyütülür
+.symbolIcon {
+  font-size: 2.2rem;
+}
+
+/* ---------- Öne çıkan kart (Dört İşlem) ---------- */
+.featuredCard {
+  background: linear-gradient(150deg, #ffffff 0%, #fdf0dc 100%);
+  border-color: rgba($primary-color, 0.35);
+  box-shadow:
+    0 4px 0 rgba($primary-color, 0.35),
+    0 14px 28px rgba($primary-color, 0.1);
+
+  .arrow {
+    background: $primary-dark;
+    color: #ffffff;
+  }
+
+  // Masaüstünde 2x2 alan kaplar
+  @media (min-width: 961px) {
+    grid-column: span 2;
+    grid-row: span 2;
+    grid-template-areas:
+      "icon icon icon"
+      "text text arrow";
+    align-items: end;
+    padding: 2rem;
+    border-radius: 28px;
+
+    .cardTitle {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    .cardDesc {
+      font-size: 1.05rem;
+    }
+
+    .arrow {
+      width: 52px;
+      height: 52px;
+      font-size: 1.35rem;
+    }
+  }
+}
+
+.symbols {
+  grid-area: icon;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  width: 52px;
+
+  span {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 7px;
+    background: var(--tone-soft);
+    color: var(--tone-dark);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+
+    @each $i, $name in (1: "green", 2: "blue", 3: "orange", 4: "purple") {
+      &:nth-child(#{$i}) {
+        background: color.mix(list.nth(map.get($tones, $name), 1), #ffffff, 18%);
+        color: list.nth(map.get($tones, $name), 2);
+      }
+    }
+  }
+
+  @media (min-width: 961px) {
+    align-self: start;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    width: 100%;
+    max-width: 460px;
+
+    span {
+      border-radius: 22px;
+      font-size: 3rem;
+    }
+  }
+}
+
+/* ---------- Skor tablosu ---------- */
+.footerAction {
+  display: flex;
+  justify-content: center;
+}
+
+.leaderboardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: $secondary-color;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba($secondary-color, 0.18);
+  transition:
+    transform 0.2s $ease-out,
+    background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: $primary-dark;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-color;
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- Hareket azaltma tercihi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .statusDot,
+  .gameCard {
+    animation: none;
+  }
+
+  .gameCard,
+  .iconBox,
+  .leaderboardLink {
+    transition: none;
+  }
+
+  .gameCard:hover,
+  .gameCard:hover .iconBox,
+  .leaderboardLink:hover {
+    transform: none;
   }
 }

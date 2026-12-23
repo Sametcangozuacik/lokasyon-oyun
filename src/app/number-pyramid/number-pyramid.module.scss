@@ -1,0 +1,92 @@
+@use "../_variables.scss" as *;
+
+@keyframes brickShake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+.pyramid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.brick {
+  width: clamp(50px, 17%, 88px);
+  height: clamp(46px, 8vh, 60px);
+  padding: 0;
+  border-radius: 12px;
+  border: 2px solid rgba(var(--tone-rgb), 0.35);
+  border-bottom-width: 4px;
+  background: var(--tone-light);
+  color: $secondary-color;
+  font-family: inherit;
+  font-size: clamp(1.05rem, 4.5vw, 1.4rem);
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+// Yalnızca sayı kutuları; input içinde grid yer tutucuyu sola kaydırıyor
+span.brick {
+  display: grid;
+  place-items: center;
+}
+
+.blank {
+  border-style: dashed;
+  border-bottom-width: 2px;
+  border-color: rgba($secondary-color, 0.35);
+  background: #ffffff;
+  cursor: pointer;
+
+  &::placeholder {
+    color: rgba($secondary-color, 0.4);
+  }
+}
+
+.active {
+  outline: none;
+  border-style: solid;
+  border-color: var(--tone-dark);
+  box-shadow: 0 0 0 4px rgba(var(--tone-rgb), 0.22);
+}
+
+.wrong {
+  border-color: #dc2626;
+  background: #fef2f2;
+  animation: brickShake 0.35s ease;
+}
+
+.solved {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.message {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #047857;
+}
+
+.error {
+  color: #b91c1c;
+}

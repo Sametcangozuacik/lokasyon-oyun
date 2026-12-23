@@ -1,0 +1,147 @@
+@use "../_variables.scss" as *;
+
+@keyframes hintIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.attempts {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.attemptDots {
+  display: flex;
+  gap: 5px;
+
+  i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba($secondary-color, 0.14);
+    transition: background-color 0.25s ease;
+  }
+
+  .attemptOn {
+    background: var(--tone);
+  }
+}
+
+.hint {
+  min-height: 4.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.hintText {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  animation: hintIn 0.3s ease-out;
+}
+
+.hintMeta {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba($secondary-color, 0.75);
+}
+
+.range {
+  width: 100%;
+  max-width: 400px;
+}
+
+.rangeTrack {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba($secondary-color, 0.1);
+  overflow: hidden;
+}
+
+.rangeFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  min-width: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--tone), var(--tone-dark));
+  transition:
+    left 0.4s ease,
+    width 0.4s ease;
+}
+
+.rangeLabel {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: rgba($secondary-color, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+
+.guessRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+
+  input {
+    width: 150px;
+    min-width: 0;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  // Dokunmatikte onay tuşu tuş takımında
+  @media (hover: none) and (pointer: coarse) {
+    button {
+      display: none;
+    }
+  }
+}
+
+.error {
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.history {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+
+  li {
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid rgba($secondary-color, 0.12);
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    color: var(--tone-dark);
+  }
+}

@@ -1,51 +1,21 @@
-import React from "react";
 import Link from "next/link";
+import { GAMES } from "@/lib/games";
 import styles from "./mainsection.module.scss";
 
-const GAMES = [
+const HOME_CARDS = [
   {
     href: "/four-operations",
-    icon: "➕",
     title: "Dört İşlem",
     desc: "Toplama, çıkarma, çarpma ve bölme",
     featured: true,
   },
-  {
-    href: "/multiplication-table",
-    icon: "✖️",
-    title: "Çarpım Tablosu",
-    desc: "Hızlı çarpma alıştırmaları",
-  },
-  {
-    href: "/time-attack",
-    icon: "⏱️",
-    title: "Zamana Karşı",
-    desc: "Süre bitmeden en yüksek skoru yap",
-  },
-  {
-    href: "/number-guess",
-    icon: "🎯",
-    title: "Sayı Tahmini",
-    desc: "İpuçlarıyla doğru sayıyı bul",
-  },
-  {
-    href: "/order-of-operations",
-    icon: "🧠",
-    title: "İşlem Önceliği",
-    desc: "Parantez ve işlem sırası testleri",
-  },
-  {
-    href: "/mental-math",
-    icon: "⚡",
-    title: "Zihinden Matematik",
-    desc: "Kâğıt kalemsiz hızlı hesaplama",
-  },
+  ...GAMES,
 ];
 
 export default function MainSection() {
   return (
     <section className={styles.heroSection} aria-labelledby="hero-title">
-      <div className={styles.heroCard}>
+      <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.badge}>
             <span className={styles.statusDot} aria-hidden="true" />
@@ -64,17 +34,29 @@ export default function MainSection() {
         </div>
 
         <div className={styles.gameGrid}>
-          {GAMES.map((game) => (
+          {HOME_CARDS.map((game) => (
             <Link
               key={game.href}
               href={game.href}
               className={`${styles.gameCard} ${
-                game.featured ? styles.featuredCard : ""
+                game.featured ? styles.featuredCard : styles[game.tone]
               }`}
             >
-              <span className={styles.iconBox} aria-hidden="true">
-                {game.icon}
-              </span>
+              {game.featured ? (
+                <span className={styles.symbols} aria-hidden="true">
+                  <span>+</span>
+                  <span>−</span>
+                  <span>×</span>
+                  <span>÷</span>
+                </span>
+              ) : (
+                <span
+                  className={`${styles.iconBox} ${game.icon === "×" ? styles.symbolIcon : ""}`}
+                  aria-hidden="true"
+                >
+                  {game.icon}
+                </span>
+              )}
               <div className={styles.cardText}>
                 <span className={styles.cardTitle}>{game.title}</span>
                 <span className={styles.cardDesc}>{game.desc}</span>
@@ -88,7 +70,7 @@ export default function MainSection() {
 
         <div className={styles.footerAction}>
           <Link href="/leaderboard" className={styles.leaderboardLink}>
-            🏆 Skor Tablosunu Gör
+            <span aria-hidden="true">🏆</span> Skor Tablosunu Gör
           </Link>
         </div>
       </div>
