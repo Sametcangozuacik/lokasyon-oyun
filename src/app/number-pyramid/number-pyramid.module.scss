@@ -90,3 +90,32 @@ span.brick {
 .error {
   color: #b91c1c;
 }
+
+/* Kısa ve yatay telefon ekranı */
+@media (max-width: 620px) and (max-height: 700px) {
+  .pyramid,
+  .row {
+    gap: 0.3rem;
+  }
+
+  .brick {
+    height: 40px;
+  }
+}
+
+@media (max-width: 620px) and (max-height: 600px) {
+  .brick {
+    height: 34px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .pyramid,
+  .row {
+    gap: 0.25rem;
+  }
+
+  .brick {
+    height: 36px;
+  }
+}

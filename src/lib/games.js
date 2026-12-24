@@ -1,6 +1,7 @@
 /**
  * Oyun listesi. Ana sayfa kartları ve Skor Tablosu buradan beslenir;
  * yeni bir oyun eklerken buraya bir satır eklemek yeterlidir.
+ * `keywords`: ana sayfadaki aramada başlık ve açıklamaya ek olarak aranan kelimeler
  */
 export const GAMES = [
   {
@@ -10,6 +11,7 @@ export const GAMES = [
     desc: "Hızlı çarpma alıştırmaları",
     icon: "×",
     tone: "orange",
+    keywords: "çarpma kerrat ezber",
   },
   {
     id: "zamana-karsi",
@@ -18,6 +20,7 @@ export const GAMES = [
     desc: "Süre bitmeden en yüksek skoru yap",
     icon: "⏱️",
     tone: "rose",
+    keywords: "süre hızlı yarış",
   },
   {
     id: "hafiza",
@@ -26,6 +29,7 @@ export const GAMES = [
     desc: "İşlemi sonucuyla eşleştir",
     icon: "🃏",
     tone: "purple",
+    keywords: "bellek kart",
   },
   {
     id: "hedef-sayi",
@@ -34,6 +38,7 @@ export const GAMES = [
     desc: "Toplamı hedefe eşit kutuları seç",
     icon: "🎲",
     tone: "blue",
+    keywords: "toplama",
   },
   {
     id: "piramit",
@@ -42,6 +47,7 @@ export const GAMES = [
     desc: "Eksik tuğlaları tamamla",
     icon: "🔺",
     tone: "orange",
+    keywords: "toplama tuğla",
   },
   {
     id: "dogru-yanlis",
@@ -50,6 +56,7 @@ export const GAMES = [
     desc: "İşlemin doğruluğuna anında karar ver",
     icon: "✅",
     tone: "green",
+    keywords: "hızlı karar",
   },
   {
     id: "oruntu",
@@ -58,6 +65,7 @@ export const GAMES = [
     desc: "Kuralı bul, sıradaki sayıyı yaz",
     icon: "🧩",
     tone: "rose",
+    keywords: "dizi kural",
   },
   {
     id: "karsilastirma",
@@ -66,6 +74,7 @@ export const GAMES = [
     desc: "İki işlemi karşılaştır",
     icon: "⚖️",
     tone: "blue",
+    keywords: "karşılaştırma büyük küçük",
   },
   {
     id: "sayi-tahmini",
@@ -74,6 +83,7 @@ export const GAMES = [
     desc: "İpuçlarıyla doğru sayıyı bul",
     icon: "🎯",
     tone: "orange",
+    keywords: "ipucu bulmaca",
   },
   {
     id: "islem-onceligi",
@@ -82,6 +92,7 @@ export const GAMES = [
     desc: "Parantez ve işlem sırası testleri",
     icon: "🧠",
     tone: "purple",
+    keywords: "parantez",
   },
   {
     id: "zihinden",
@@ -90,14 +101,55 @@ export const GAMES = [
     desc: "Kâğıt kalemsiz hızlı hesaplama",
     icon: "⚡",
     tone: "green",
+    keywords: "zihin hızlı hesap",
   },
 ];
 
 /** Dört İşlem sayfasından açılan oyunlar */
 export const FOUR_OPERATION_GAMES = [
-  { id: "toplama", href: "/collection", title: "Toplama", icon: "+", tone: "green" },
-  { id: "cikarma", href: "/subtraction", title: "Çıkarma", icon: "−", tone: "blue" },
-  { id: "carpma", href: "/multiplication", title: "Çarpma", icon: "×", tone: "orange" },
-  { id: "bolme", href: "/division", title: "Bölme", icon: "÷", tone: "purple" },
-  { id: "karisik", href: "/mixed", title: "Karışık Dört İşlem", icon: "±", tone: "rose" },
+  {
+    id: "toplama",
+    href: "/collection",
+    title: "Toplama",
+    desc: "Sayıları hızla topla",
+    icon: "+",
+    tone: "green",
+    keywords: "artı dört işlem",
+  },
+  {
+    id: "cikarma",
+    href: "/subtraction",
+    title: "Çıkarma",
+    desc: "Farkı en hızlı sen bul",
+    icon: "−",
+    tone: "blue",
+    keywords: "eksi dört işlem",
+  },
+  {
+    id: "carpma",
+    href: "/multiplication",
+    title: "Çarpma",
+    desc: "Çarpma hızını geliştir",
+    icon: "×",
+    tone: "orange",
+    keywords: "çarpı dört işlem",
+  },
+  {
+    id: "bolme",
+    href: "/division",
+    title: "Bölme",
+    desc: "Bölme sorularını süreyle çöz",
+    icon: "÷",
+    tone: "purple",
+    keywords: "bölü dört işlem",
+  },
+  {
+    id: "karisik",
+    href: "/mixed",
+    title: "Karışık Dört İşlem",
+    desc: "Dört işlem art arda gelir",
+    icon: "±",
+    tone: "rose",
+    keywords: "toplama çıkarma çarpma bölme",
+  },
 ];

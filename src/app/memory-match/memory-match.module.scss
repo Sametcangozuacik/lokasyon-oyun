@@ -81,3 +81,23 @@
   border-color: #ef4444;
   color: #b91c1c;
 }
+
+/* Yatay telefon: kartlar yana yayılır */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .board {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  // 16 ve 20 kart da iki tam satıra dizilir
+  .board:has(> :nth-child(16)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .board:has(> :nth-child(20)) {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+
+  .tile {
+    height: 50px;
+  }
+}

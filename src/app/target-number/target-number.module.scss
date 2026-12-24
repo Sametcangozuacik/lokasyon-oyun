@@ -98,3 +98,31 @@
   background: var(--tone-dark);
   color: #ffffff;
 }
+
+/* Kısa telefon ekranı */
+@media (max-width: 620px) and (max-height: 700px) {
+  .cell {
+    height: 50px;
+  }
+}
+
+/* Yatay telefon: sayılar iki satıra yayılır */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  .target {
+    flex-direction: row;
+    gap: 0.5rem;
+
+    strong {
+      font-size: 1.7rem;
+    }
+  }
+
+  .board {
+    max-width: none;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .cell {
+    height: 52px;
+  }
+}

@@ -22,6 +22,8 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  // Alt bilgi sayfanın sonunda; fontu ilk açılışı bekletmesin
+  preload: false,
 });
 
 const PLATFORM_LINKS = [

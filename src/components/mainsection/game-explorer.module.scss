@@ -1,0 +1,362 @@
+@use "sass:color";
+@use "sass:list";
+@use "../../app/_variables.scss" as *;
+
+// Kart renkleri: (ana, koyu, açık) – Dört İşlem sayfasıyla aynı palet
+$tones: (
+  "green": (#10b981, #047857, #ecfdf5),
+  "blue": (#3b82f6, #1d4ed8, #eff6ff),
+  "orange": (#f59e0b, #b45309, #fffbeb),
+  "purple": (#8b5cf6, #6d28d9, #f5f3ff),
+  "rose": (#f43f5e, #be123c, #fff1f2),
+);
+$primary-dark: color.adjust($primary-color, $lightness: -12%);
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.explorer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 2rem;
+
+  @media (max-width: 620px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.heading {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Arama ---------- */
+.search {
+  position: relative;
+  flex: 0 1 400px;
+
+  @media (max-width: 620px) {
+    flex: none;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    width: 22px;
+    height: 22px;
+    transform: translateY(-50%);
+    color: rgba($secondary-color, 0.6);
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    height: 52px;
+    // Bağlantıyla gelindiğinde sabit üst menünün altında kalmaz
+    scroll-margin-top: 130px;
+    padding: 0 3.2rem 0 3rem;
+    border-radius: 999px;
+    border: 2px solid rgba($secondary-color, 0.16);
+    background: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    color: $secondary-color;
+
+    &::placeholder {
+      color: rgba($secondary-color, 0.62);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      box-shadow: 0 0 0 4px rgba($primary-color, 0.18);
+    }
+  }
+
+  button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    font-family: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: rgba($secondary-color, 0.7);
+    cursor: pointer;
+
+    &:hover {
+      background: rgba($secondary-color, 0.07);
+    }
+  }
+}
+
+/* ---------- Kartlar ---------- */
+.grid {
+  width: 100%;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.2rem);
+
+  @media (max-width: 620px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > li {
+    display: flex;
+    animation: cardIn 0.25s ease-out;
+  }
+}
+
+.card {
+  --tone: #{$primary-color};
+  --tone-dark: #{$primary-dark};
+  --tone-soft: #{rgba($primary-color, 0.1)};
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "icon . arrow"
+    "text text text";
+  align-content: space-between;
+  gap: 1rem 0.5rem;
+  min-height: 158px;
+  padding: 1.2rem;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1.5px solid rgba($secondary-color, 0.09);
+  // Oyun tuşu derinliği
+  box-shadow: 0 4px 0 rgba($secondary-color, 0.08);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+
+  @each $name, $tone in $tones {
+    &.#{$name} {
+      --tone: #{list.nth($tone, 1)};
+      --tone-dark: #{list.nth($tone, 2)};
+      --tone-soft: #{list.nth($tone, 3)};
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-3px);
+      border-color: var(--tone);
+      box-shadow: 0 7px 0 var(--tone);
+
+      .arrow {
+        background: var(--tone-dark);
+        color: #ffffff;
+      }
+    }
+  }
+
+  &:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--tone);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--tone-dark);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 620px) {
+    align-content: start;
+    gap: 0.7rem 0.5rem;
+    min-height: 0;
+    padding: 0.85rem;
+    border-radius: 18px;
+  }
+}
+
+.featured {
+  background: linear-gradient(150deg, #ffffff 0%, #fdf0dc 100%);
+  border-color: rgba($primary-color, 0.35);
+  box-shadow: 0 4px 0 rgba($primary-color, 0.35);
+}
+
+.icon,
+.symbols {
+  grid-area: icon;
+  width: 50px;
+  height: 50px;
+
+  @media (max-width: 620px) {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.symbols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+
+  span {
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+
+    @each $i, $name in (1: "green", 2: "blue", 3: "orange", 4: "purple") {
+      &:nth-child(#{$i}) {
+        $tone: list.nth(list.nth($tones, $i), 2);
+        background: color.mix(list.nth($tone, 1), #ffffff, 18%);
+        color: list.nth($tone, 2);
+      }
+    }
+  }
+}
+
+.arrow {
+  grid-area: arrow;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  color: var(--tone-dark);
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  @media (max-width: 620px) {
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+}
+
+.text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+
+  @media (max-width: 620px) {
+    font-size: 1rem;
+  }
+}
+
+.desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba($secondary-color, 0.76);
+
+  @media (max-width: 620px) {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+}
+
+/* ---------- Alt düğme ve boş sonuç ---------- */
+.moreBtn {
+  min-height: 48px;
+  padding: 0 1.6rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba($secondary-color, 0.2);
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $secondary-color;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $primary-color;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary-color;
+    outline-offset: 3px;
+  }
+}
+
+.empty {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.25rem 1rem;
+  border-radius: 22px;
+  border: 2px dashed rgba($secondary-color, 0.16);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid > li {
+    animation: none;
+  }
+
+  .card,
+  .card:hover {
+    transform: none;
+    transition: none;
+  }
+}

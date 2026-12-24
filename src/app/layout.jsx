@@ -1,16 +1,10 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.scss";
 import Header from "@/components/header/header";
 import Footer from "@/components/footer/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin", "latin-ext"],
   display: "swap",
 });
@@ -47,24 +41,14 @@ export const viewport = {
   ],
 };
 
-function PageLoader() {
-  return (
-    <div className="splash-loader" aria-hidden="true">
-      <div className="splash-spinner" />
-      <p>Yükleniyor...</p>
-    </div>
-  );
-}
-
 export default function RootLayout({ children }) {
   return (
     <html
       lang="tr"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={geistSans.variable}
       suppressHydrationWarning
     >
       <body>
-        <PageLoader />
         <Header />
         <main style={{ flex: 1 }}>{children}</main>
         <Footer />

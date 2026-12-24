@@ -1,79 +1,89 @@
 import Link from "next/link";
-import { GAMES } from "@/lib/games";
+import { FOUR_OPERATION_GAMES, GAMES } from "@/lib/games";
+import GameExplorer from "./GameExplorer";
+import MiniQuiz from "./MiniQuiz";
 import styles from "./mainsection.module.scss";
 
-const HOME_CARDS = [
+const FACTS = [
+  `${GAMES.length + FOUR_OPERATION_GAMES.length} farklı oyun`,
+  "Tamamen ücretsiz",
+  "Üyelik gerekmez",
+];
+
+const FEATURES = [
   {
-    href: "/four-operations",
-    title: "Dört İşlem",
-    desc: "Toplama, çıkarma, çarpma ve bölme",
-    featured: true,
+    icon: "🎚️",
+    title: "Seviyeni sen seç",
+    text: "Çoğu oyunda kolay, orta ve zor seviye var. Kolaydan başla, hızlandıkça zorlaştır.",
   },
-  ...GAMES,
+  {
+    icon: "🏆",
+    title: "Kendi rekorunu kır",
+    text: "En yüksek puanların bu cihazda saklanır. Hepsini Skor Tablosu'nda görebilirsin.",
+  },
+  {
+    icon: "💡",
+    title: "Hatandan öğren",
+    text: "Yarış oyunlarının sonunda yanlış yaptığın soruları doğru cevaplarıyla incele.",
+  },
 ];
 
 export default function MainSection() {
   return (
-    <section className={styles.heroSection} aria-labelledby="hero-title">
-      <div className={styles.container}>
-        <div className={styles.header}>
-          <div className={styles.badge}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            <span>Ücretsiz &amp; Etkileşimli Matematik Oyunları</span>
-          </div>
-
+    <div className={styles.home}>
+      {/* Tanıtım */}
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroText}>
           <h1 id="hero-title" className={styles.title}>
             Matematiği oynayarak{" "}
             <span className={styles.highlight}>hızlan</span> ve eğlen.
           </h1>
-
           <p className={styles.subtitle}>
-            Hızını test et, kendi rekorunu kır ve sayısal becerilerini her gün
-            bir adım ileri taşı.
+            Dört işlemden hafıza oyunlarına, kısa turlarla işlem hızını geliştir ve kendi
+            rekorunu kır.
           </p>
-        </div>
-
-        <div className={styles.gameGrid}>
-          {HOME_CARDS.map((game) => (
-            <Link
-              key={game.href}
-              href={game.href}
-              className={`${styles.gameCard} ${
-                game.featured ? styles.featuredCard : styles[game.tone]
-              }`}
-            >
-              {game.featured ? (
-                <span className={styles.symbols} aria-hidden="true">
-                  <span>+</span>
-                  <span>−</span>
-                  <span>×</span>
-                  <span>÷</span>
-                </span>
-              ) : (
-                <span
-                  className={`${styles.iconBox} ${game.icon === "×" ? styles.symbolIcon : ""}`}
-                  aria-hidden="true"
-                >
-                  {game.icon}
-                </span>
-              )}
-              <div className={styles.cardText}>
-                <span className={styles.cardTitle}>{game.title}</span>
-                <span className={styles.cardDesc}>{game.desc}</span>
-              </div>
-              <span className={styles.arrow} aria-hidden="true">
-                →
-              </span>
+          <div className={styles.heroActions}>
+            <Link href="/four-operations" className={styles.primaryBtn}>
+              Hemen Oyna
             </Link>
-          ))}
+            <a href="#oyun-ara" className={styles.secondaryBtn}>
+              Oyun Ara
+            </a>
+          </div>
+          <ul className={styles.facts}>
+            {FACTS.map((fact) => (
+              <li key={fact}>{fact}</li>
+            ))}
+          </ul>
         </div>
+        <MiniQuiz />
+      </section>
 
-        <div className={styles.footerAction}>
-          <Link href="/leaderboard" className={styles.leaderboardLink}>
-            <span aria-hidden="true">🏆</span> Skor Tablosunu Gör
-          </Link>
-        </div>
-      </div>
-    </section>
+      {/* Arama ve hızlı başlangıç */}
+      <GameExplorer />
+
+      {/* Özellikler */}
+      <section className={styles.features} aria-labelledby="features-title">
+        <h2 id="features-title" className={styles.featuresTitle}>
+          Neden Lokasyon Oyun?
+        </h2>
+        <ul className={styles.featureList}>
+          {FEATURES.map(({ icon, title, text }) => (
+            <li key={title} className={styles.feature}>
+              <span className={styles.featureIcon} aria-hidden="true">
+                {icon}
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <Link href="/leaderboard" className={styles.leaderboardLink}>
+          <span aria-hidden="true">🏆</span> Skor Tablosunu Gör
+        </Link>
+      </section>
+    </div>
   );
 }

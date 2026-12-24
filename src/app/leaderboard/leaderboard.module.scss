@@ -149,3 +149,17 @@ $primary-dark: color.adjust($primary-color, $lightness: -12%);
     transition: none;
   }
 }
+
+/* Telefon */
+@media (max-width: 620px) {
+  .section {
+    padding-top: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .backLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

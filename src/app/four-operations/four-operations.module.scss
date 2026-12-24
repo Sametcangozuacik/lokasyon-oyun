@@ -708,3 +708,38 @@ $tones: (
     transition: none !important;
   }
 }
+
+/* Telefon */
+@media (max-width: 540px) {
+  .mainSection {
+    padding-top: 1.5rem;
+  }
+
+  .intro {
+    width: 100%;
+  }
+
+  .levelBar {
+    width: 100%;
+  }
+
+  .levelTab {
+    min-height: 48px;
+    justify-content: center;
+  }
+
+  .levelName {
+    font-size: 0.92rem;
+  }
+
+  .levelMeta,
+  .readyChip,
+  .recordChip {
+    font-size: 0.75rem;
+  }
+
+  .equationBox {
+    height: 26px;
+    font-size: 0.76rem;
+  }
+}
